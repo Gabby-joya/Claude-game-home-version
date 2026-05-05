@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Blade Duel</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div id="gameWrap">
+
+  <!-- MENU -->
+  <div id="menu">
+    <h1>⚔ BLADE DUEL</h1>
+    <p class="subtitle">Choose your battle</p>
+
+    <div id="vs-options">
+      <div id="difficulty-select" class="option-row"></div>
+      <div id="weapon-select"     class="option-row"></div>
+      <div class="weapon-hint" id="weapon-hint">Select a weapon above — Q activates its special ability in VS mode</div>
+      <button class="menu-btn" onclick="startGame('vs')">⚔ VS Computer</button>
+    </div>
+
+    <button class="menu-btn mp-btn" onclick="startGame('2p')">👥 2 Player Mode</button>
+
+    <div class="menu-controls">
+      <b>VS CPU — P1:</b> A/D move · W jump · <kbd>Space</kbd> attack · <kbd>F</kbd> block · <kbd>R</kbd> parry · <kbd>Q</kbd> ability<br/>
+      <b>2P — P1:</b> A/D · W · <kbd>S</kbd> atk · <kbd>E</kbd> block · <kbd>R</kbd> parry<br/>
+      <b>2P — P2:</b> ←/→ · ↑ · ↓ atk · <kbd>K</kbd> block · <kbd>L</kbd> parry<br/>
+      <span class="secret-hint">💀 There may be a secret in 2-player mode…</span>
+    </div>
+  </div>
+
+  <!-- GAME AREA -->
+  <div id="gameArea">
+    <div id="hud">
+      <!-- P1 -->
+      <div class="fighter-hud">
+        <div class="fighter-name" id="p1name">PLAYER 1</div>
+        <div class="hp-bar-bg"><div class="hp-bar" id="p1hp"></div></div>
+        <div class="hp-text" id="p1hptext">100 / 100</div>
+        <div class="cd-row">
+          <span class="cd-label" title="Block">🛡</span>
+          <div class="cd-bar-bg"><div class="cd-bar shield"  id="p1-block-cd"></div></div>
+          <span class="cd-label" title="Parry">🌀</span>
+          <div class="cd-bar-bg"><div class="cd-bar parry"   id="p1-parry-cd"></div></div>
+          <span class="cd-label" title="Ability">✨</span>
+          <div class="cd-bar-bg"><div class="cd-bar ability" id="p1-ability-cd"></div></div>
+        </div>
+        <div class="status-line" id="p1status"></div>
+      </div>
+
+      <span id="vs-label">VS</span>
+
+      <!-- P2 -->
+      <div class="fighter-hud right">
+        <div class="fighter-name" id="p2name">PLAYER 2</div>
+        <div class="hp-bar-bg"><div class="hp-bar blue" id="p2hp"></div></div>
+        <div class="hp-text right" id="p2hptext">100 / 100</div>
+        <div class="cd-row right">
+          <div class="cd-bar-bg"><div class="cd-bar ability" id="p2-ability-cd"></div></div>
+          <span class="cd-label">✨</span>
+          <div class="cd-bar-bg"><div class="cd-bar parry"   id="p2-parry-cd"></div></div>
+          <span class="cd-label">🌀</span>
+          <div class="cd-bar-bg"><div class="cd-bar shield"  id="p2-block-cd"></div></div>
+          <span class="cd-label">🛡</span>
+        </div>
+        <div class="status-line right" id="p2status"></div>
+      </div>
+    </div>
+
+    <div id="msg"></div>
+    <canvas id="canvas" width="640" height="360"></canvas>
+    <div id="controls-hint"></div>
+    <button id="backBtn" onclick="backToMenu()">← Menu</button>
+  </div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

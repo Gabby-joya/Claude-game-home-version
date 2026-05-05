@@ -1,0 +1,156 @@
+/* ==============================
+   BLADE DUEL — style.css (Enhanced)
+   ============================== */
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%; min-height: 100vh;
+  background: #07070f;
+  display: flex; justify-content: center; align-items: flex-start;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #ccc;
+}
+
+#gameWrap { width: 664px; padding: 16px; background: #0a0a12; min-height: 100vh; }
+
+/* ── MENU ─────────────────────────── */
+#menu {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 14px; padding: 40px 20px 40px;
+}
+#menu h1 {
+  font-size: 36px; font-weight: 600; color: #c8a84b;
+  letter-spacing: 4px; text-shadow: 0 0 20px rgba(200,168,75,0.3);
+}
+#menu .subtitle { font-size: 14px; color: #666; letter-spacing: 1px; }
+
+#vs-options {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 10px; width: 100%;
+  border: 1px solid #1e1e30; border-radius: 8px;
+  padding: 16px; background: #0d0d1a;
+}
+
+.option-row {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  justify-content: center;
+}
+
+.wp-btn, .diff-btn {
+  background: #12121e; border: 1px solid #333; color: #888;
+  padding: 6px 14px; font-size: 11px; cursor: pointer;
+  border-radius: 5px; letter-spacing: 0.5px;
+  transition: all 0.2s;
+}
+.wp-btn:hover, .diff-btn:hover { border-color: #c8a84b; color: #c8a84b; }
+.wp-btn.active, .diff-btn.active {
+  background: #1e1e38; border-color: #c8a84b; color: #c8a84b;
+  box-shadow: 0 0 8px rgba(200,168,75,0.2);
+}
+
+.menu-btn {
+  background: #12121e; border: 1px solid #c8a84b; color: #c8a84b;
+  padding: 14px 40px; font-size: 15px; font-weight: 500; cursor: pointer;
+  border-radius: 6px; min-width: 220px; letter-spacing: 1px;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.menu-btn:hover { background: #1e1e38; box-shadow: 0 0 12px rgba(200,168,75,0.25); }
+.mp-btn { border-color: #4b8cc8; color: #4b8cc8; }
+.mp-btn:hover { box-shadow: 0 0 12px rgba(75,140,200,0.25); }
+
+.menu-controls {
+  margin-top: 6px; font-size: 11px; color: #555;
+  text-align: center; line-height: 2.2;
+}
+.menu-controls strong { color: #888; font-weight: 600; }
+kbd {
+  background: #1a1a2a; border: 1px solid #333; border-radius: 3px;
+  padding: 1px 5px; font-size: 10px; color: #aaa;
+}
+
+/* ── GAME AREA ────────────────────── */
+#gameArea { display: none; flex-direction: column; gap: 8px; }
+
+/* ── HUD ─────────────────────────── */
+#hud { display: flex; justify-content: space-between; align-items: flex-start; padding: 8px 4px 4px; }
+
+.fighter-hud { display: flex; flex-direction: column; gap: 4px; width: 240px; }
+.fighter-hud.right { align-items: flex-end; }
+
+.fighter-name { font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #999; text-transform: uppercase; }
+
+.hp-bar-bg {
+  background: #111118; border: 1px solid #2a2a3a; border-radius: 3px;
+  height: 16px; width: 100%; overflow: hidden;
+}
+.hp-bar { height: 100%; width: 100%; background: #c8a84b; border-radius: 2px; transition: width 0.25s ease; }
+.hp-bar.blue { background: #4b8cc8; }
+.hp-text { font-size: 11px; color: #666; }
+.hp-text.right { text-align: right; }
+
+/* Cooldown bars */
+.cd-row { display: flex; align-items: center; gap: 4px; width: 100%; }
+.cd-row.right { justify-content: flex-end; }
+.cd-label { font-size: 10px; }
+.cd-bar-bg {
+  flex: 1; height: 5px; background: #111118;
+  border: 1px solid #222; border-radius: 2px; overflow: hidden;
+}
+.cd-bar { height: 100%; width: 0; border-radius: 2px; transition: width 0.1s linear; }
+.cd-bar.shield { background: #5599ff; }
+.cd-bar.parry  { background: #ffcc00; }
+
+.status-line { font-size: 13px; min-height: 18px; }
+.status-line.right { text-align: right; }
+
+#vs-label {
+  font-size: 18px; font-weight: 700; color: #c8a84b;
+  letter-spacing: 3px; text-shadow: 0 0 10px rgba(200,168,75,0.4);
+  flex-shrink: 0;
+}
+
+/* ── Message ─────────────────────── */
+#msg {
+  text-align: center; font-size: 13px; font-weight: 600;
+  color: #c8a84b; min-height: 22px; letter-spacing: 1px;
+}
+
+/* ── Canvas ──────────────────────── */
+#canvas {
+  display: block; border: 1px solid #1a1a2a; border-radius: 4px;
+  background: #0d0d1a; width: 640px; height: 360px;
+}
+
+/* ── Controls hint ───────────────── */
+#controls-hint { font-size: 11px; color: #444; text-align: center; line-height: 1.8; padding: 2px 0; }
+
+/* ── Back button ─────────────────── */
+#backBtn {
+  align-self: flex-start; background: transparent; border: 1px solid #252530;
+  color: #555; padding: 6px 18px; cursor: pointer; border-radius: 4px;
+  font-size: 12px; letter-spacing: 0.5px;
+  transition: border-color 0.2s, color 0.2s; margin-top: 4px;
+}
+#backBtn:hover { border-color: #666; color: #aaa; }
+
+/* ── Difficulty colour coding ──────── */
+.diff-easy   { border-color: #336633 !important; color: #55aa55 !important; }
+.diff-easy.active   { background: #0a1a0a !important; box-shadow: 0 0 8px rgba(80,180,80,0.3) !important; }
+.diff-medium { border-color: #555 !important; color: #999 !important; }
+.diff-medium.active { background: #141414 !important; }
+.diff-hard   { border-color: #884422 !important; color: #cc7744 !important; }
+.diff-hard.active   { background: #1a0e08 !important; box-shadow: 0 0 8px rgba(200,100,50,0.3) !important; }
+.diff-boss   { border-color: #aa1111 !important; color: #ff4444 !important; }
+.diff-boss.active   { background: #1a0404 !important; box-shadow: 0 0 12px rgba(200,0,0,0.4) !important; }
+
+/* ── Ability cooldown bar ───────────── */
+.cd-bar.ability { background: #aa55ff; }
+
+/* ── Weapon hint ────────────────────── */
+.weapon-hint {
+  font-size: 10px; color: #556; font-style: italic; text-align: center;
+}
+
+/* ── Secret hint ────────────────────── */
+.secret-hint { color: #333; font-size: 10px; }
